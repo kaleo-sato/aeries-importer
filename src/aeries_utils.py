@@ -187,6 +187,9 @@ class AeriesData:
         for tag in (beautiful_soup
                     .find('table', class_=SCORES_BY_CLASS_STUDENT_INFO_TABLE_CLASS_NAME)
                     .find_all('tr', class_='row')):
+            if 'student-status-inactive' in tag.get('class', []):
+                continue
+            
             student_number = int(tag.get(STUDENT_NUMBER_TAG_NAME))
             student_id = int(tag.get(STUDENT_ID_TAG_NAME))
 
