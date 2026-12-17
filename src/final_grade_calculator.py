@@ -201,15 +201,12 @@ def _calculate_boundary_for_one_student(
         lower_target = None
 
     elif current_overall < 90:
-        lower_target = math.floor(current_overall / 10) * 10
-        upper_target = math.ceil(current_overall / 10) * 10
-
-        if lower_target == upper_target:
-            upper_target += 10
-
         if use_boundary_rounding:
-            lower_target -= 0.5
-            upper_target -= 0.5
+            lower_target = math.floor((current_overall - 9.5) / 10) * 10 + 9.5
+            upper_target = lower_target + 10
+        else:
+            lower_target = math.floor(current_overall / 10) * 10
+            upper_target = lower_target + 10
 
     else:
         lower_target = 89.5 if use_boundary_rounding else 90
