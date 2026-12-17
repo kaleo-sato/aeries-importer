@@ -82,8 +82,7 @@ def run_aeries_importer(periods: str):
 @click.option('--periods', metavar='<comma-separated-period-nums>', prompt=True)
 @click.option('--remaining-performance-points', type=float,prompt=True)
 @click.option('--use_boundary_rounding', type=bool, prompt=True)
-@click.option('--boundaries-mode', type=bool, prompt=True)
-def run_final_grade_calculator(periods: str, remaining_performance_points: float, use_boundary_rounding: bool, boundaries_mode: bool):
+def run_final_grade_calculator(periods: str, remaining_performance_points: float, use_boundary_rounding: bool):
     """
     Runs the CLI for determining how many performance points of the final grade assignment a student needs to go up/down at the end of a semester.
     Relies on updated grades in Aeries, so please use the aeries-importer as needed before running this script.
@@ -94,5 +93,4 @@ def run_final_grade_calculator(periods: str, remaining_performance_points: float
     run_final_grade_calculations(periods=periods_list,
                                  cookies=cookies,
                                  use_boundary_rounding=use_boundary_rounding,
-                                 remaining_performance_points=remaining_performance_points,
-                                 boundaries_mode=boundaries_mode)
+                                 remaining_performance_points=remaining_performance_points)
